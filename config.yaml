@@ -1,0 +1,10 @@
+catechisms:
+  2025: heidelberg
+  2026: heidelberg
+  # Add future years here, e.g.: 2027: westminster_shorter
+
+lords_day_anchors:
+  2026: "2026-01-04"
+  # Add for each year as needed
+
+upcoming_weeks_count: 4

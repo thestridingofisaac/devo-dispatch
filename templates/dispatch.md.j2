@@ -1,0 +1,34 @@
+{# Substack post title: Lord's Day {{ lords_day }}: {{ date_formatted }} #}
+{# Substack subtitle:   {{ week_name }} #}
+
+### Lord's Day {{ lords_day }}
+
+{% for qa in questions %}
+#### Q & A {{ qa.number }}
+{{ qa.question }}
+
+{{ qa.answer }}
+
+{% endfor %}
+### Readings for the Week
+
+| | Reference |
+|---|---|
+| **Old Testament** | {{ readings.old_testament }} |
+| **Psalm** | {{ readings.psalm }} |
+| **Epistle** | {{ readings.epistle }} |
+| **Gospel** | {{ readings.gospel }} |
+
+### {{ week_name }}
+
+*[Write your reflection here.]*
+
+**Looking Ahead:**
+
+{% for week in upcoming_weeks %}
+- **{{ week.date }}** — {{ week.name }}
+{% endfor %}
+
+**Remarkably ordinary moment of the week:**
+
+*[Write your personal story here.]*
