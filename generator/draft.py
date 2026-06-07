@@ -41,11 +41,15 @@ def generate_draft(target: date) -> str:
     readings = get_readings(target)
     rcl_year = get_rcl_year_letter(target)
 
+    # --- Feast / fast notes from lectionary data ---
+    feast_note = readings.get("feast", "")
+    fast_note  = readings.get("fast", "")
+
     # --- Liturgical context ---
-    week_name = get_week_name(target)
+    week_name         = get_week_name(target)
     liturgical_season = get_liturgical_season(target)
-    ordinal_day = get_ordinal_day(target)
-    upcoming_weeks = get_upcoming_sundays(target, upcoming_count)
+    ordinal_day       = get_ordinal_day(target)
+    upcoming_weeks    = get_upcoming_sundays(target, upcoming_count)
 
     # --- Render ---
     env = Environment(
@@ -67,5 +71,8 @@ def generate_draft(target: date) -> str:
         questions=questions,
         readings=readings,
         rcl_year=rcl_year,
+        feast_note=feast_note,
+        fast_note=fast_note,
         upcoming_weeks=upcoming_weeks,
     )
+    

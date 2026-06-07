@@ -1,10 +1,14 @@
 catechisms:
   2025: heidelberg
-  2026: heidelberg
-  # Add future years here, e.g.: 2027: westminster_shorter
+  2026: westminster_kids
+  # Add future years below, e.g.:
+  # 2027: heidelberg
+  # 2028: westminster_kids
 
 lords_day_anchors:
+  # The first Sunday of the given calendar year — used to count Lord's Days.
+  # Update each January with the date of that year's first Sunday.
   2026: "2026-01-04"
-  # Add for each year as needed
+  2027: "2027-01-03"
 
 upcoming_weeks_count: 4
