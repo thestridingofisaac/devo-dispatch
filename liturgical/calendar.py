@@ -255,6 +255,11 @@ def get_ordinal_day(target: date) -> int:
 # Upcoming Sundays
 # ---------------------------------------------------------------------------
 
+def format_date(d: date) -> str:
+    """Format as 'March 8, 2026' (no zero-padding) on any operating system."""
+    return f"{d:%B} {d.day}, {d.year}"
+
+
 def get_upcoming_sundays(target: date, count: int) -> list[dict]:
     """
     Return `count` Sundays after `target` (not including `target` itself),
@@ -265,7 +270,7 @@ def get_upcoming_sundays(target: date, count: int) -> list[dict]:
     for _ in range(count):
         current += timedelta(weeks=1)
         result.append({
-            "date": current.strftime("%B %#d, %Y") if hasattr(current, "strftime") else str(current),
+            "date": format_date(current),
             "name": get_week_name(current),
         })
     return result

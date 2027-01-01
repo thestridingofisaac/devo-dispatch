@@ -59,7 +59,8 @@ devo-dispatch/
 │   ├── rcl.py
 │   └── data/
 │       ├── year_a.json                      # RCL Year A — Advent 2025 through Advent 2026
-│       └── year_b.json                      # RCL Year B — Advent 2026 through Advent 2027
+│       ├── year_b.json                      # RCL Year B — Advent 2026 through Advent 2027
+│       └── year_c.json                      # RCL Year C — Advent 2027 through Advent 2028
 ├── liturgical/
 │   └── calendar.py                          # All liturgical date math
 └── templates/
@@ -74,7 +75,8 @@ devo-dispatch/
 catechisms:
   2025: heidelberg          # Which catechism to use for each calendar year
   2026: westminster_kids    # Westminster Kids rotates 1 question/week through all 138
-  # 2027: heidelberg        # Uncomment and add for future years
+  2027: westminster_kids    # Continues from where 2026 left off (question 53)
+  # 2028: heidelberg        # Uncomment and add for future years
 
 lords_day_anchors:
   2026: "2026-01-04"        # First Sunday of 2026 — used to count Lord's Days
@@ -87,28 +89,28 @@ upcoming_weeks_count: 4     # How many weeks of "Looking Ahead" to show
 
 ## Adding a new year
 
-When a new calendar year begins, add two lines to `config.yaml`:
+When a new calendar year begins, add one line to each section of `config.yaml`:
 
 ```yaml
 lords_day_anchors:
-  2027: "2027-01-03"   # first Sunday of that year
-  2028: "2028-01-02"
+  2028: "2028-01-02"   # first Sunday of that year
 
 catechisms:
-  2027: heidelberg
-  2028: westminster_kids
+  2028: heidelberg
 ```
 
-Also add the next RCL year data file:
-- **Year B** (`year_b.json`) — already included, covers Advent 2026–2027
-- **Year C** (`year_c.json`) — needed for Advent 2027; add when ready
+RCL data files for Years A, B and C are included, covering Advent 2025 through
+the end of November 2028. Each file is laid out for its specific dates: which
+readings fall on, say, the Third Sunday after Pentecost depends on when Easter
+is. When Year A returns in Advent 2028, re-check its weeks, dates and feast
+notes against https://lectionary.library.vanderbilt.edu/ before reusing it.
 
 ---
 
 ## Feast and fast notes
 
 Major feasts and fasts are annotated directly in the lectionary data files
-(`year_a.json`, `year_b.json`). When a Sunday has a feast or fast, the draft
+(`year_a.json`, `year_b.json`, `year_c.json`). When a Sunday has a feast or fast, the draft
 will automatically display it at the top:
 
 ```
@@ -134,7 +136,7 @@ file and add `"feast"` and/or `"fast"` keys to the appropriate week.
 `config.yaml`.
 
 **Westminster Kids** (`westminster_kids.json`): 138 questions in a flat list.
-The script selects one question per Lord's Day by rotating through all 138
-(wrapping around after question 138). One full cycle ≈ 2.65 years.
+The script selects one question per Sunday, carrying on from year to year across
+every year set to `westminster_kids`, and wrapping around after question 138. One full cycle ≈ 2.65 years.
 
 To switch catechisms, update the year entry in `config.yaml`.
