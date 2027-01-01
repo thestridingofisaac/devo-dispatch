@@ -73,26 +73,24 @@ def get_key_dates(year: int) -> dict:
 def get_lords_day(target: date) -> int:
     """
     Return the Heidelberg Catechism Lord's Day number (1–52) for the given Sunday.
-    Reads the anchor for the relevant year from config.yaml.
-    Wraps around at 52.
+
+    Lord's Day 1 is the first Sunday of the calendar year, and the count starts
+    again every year. An entry in config.yaml's lords_day_anchors overrides the
+    start date for that year. A 53rd Sunday, in years that have one, repeats
+    Lord's Day 1.
     """
-    config = _load_config()
-    anchors = config.get("lords_day_anchors", {})
+    anchors = _load_config().get("lords_day_anchors") or {}
 
-    # Find the most recent anchor on or before `target`
-    best_anchor = None
-    for yr, anchor_str in sorted(anchors.items()):
-        anchor = date.fromisoformat(str(anchor_str))
-        if anchor <= target:
-            best_anchor = anchor
+    def start_of(year: int) -> date:
+        if year in anchors:
+            return date.fromisoformat(str(anchors[year]))
+        jan1 = date(year, 1, 1)
+        return jan1 + timedelta(days=(6 - jan1.weekday()) % 7)
 
-    if best_anchor is None:
-        raise ValueError("No Lord's Day anchor found in config.yaml on or before the target date.")
-
-    weeks_elapsed = (target - best_anchor).days // 7
-    # Lord's Day 1 is week 0 from the anchor
-    lords_day = (weeks_elapsed % 52) + 1
-    return lords_day
+    start = start_of(target.year)
+    if target < start:  # a weekday before the year's first Sunday
+        start = start_of(target.year - 1)
+    return (target - start).days // 7 % 52 + 1
 
 
 # ---------------------------------------------------------------------------
@@ -255,6 +253,11 @@ def get_ordinal_day(target: date) -> int:
 # Upcoming Sundays
 # ---------------------------------------------------------------------------
 
+def format_date(d: date) -> str:
+    """Format as 'March 8, 2026' (no zero-padding) on any operating system."""
+    return f"{d:%B} {d.day}, {d.year}"
+
+
 def get_upcoming_sundays(target: date, count: int) -> list[dict]:
     """
     Return `count` Sundays after `target` (not including `target` itself),
@@ -265,7 +268,7 @@ def get_upcoming_sundays(target: date, count: int) -> list[dict]:
     for _ in range(count):
         current += timedelta(weeks=1)
         result.append({
-            "date": current.strftime("%B %#d, %Y") if hasattr(current, "strftime") else str(current),
+            "date": format_date(current),
             "name": get_week_name(current),
         })
     return result

@@ -19,7 +19,7 @@
     "name": "Third Sunday of Advent",
     "date": "2025-12-14",
     "old_testament": "Isaiah 35:1-10",
-    "psalm": "Psalm 146:5-10 (or Luke 1:47-55)",
+    "psalm": "Psalm 146:5-10 (or Luke 1:46b-55)",
     "epistle": "James 5:7-10",
     "gospel": "Matthew 11:2-11"
   },
@@ -37,7 +37,8 @@
     "old_testament": "Isaiah 9:2-7",
     "psalm": "Psalm 96",
     "epistle": "Titus 2:11-14",
-    "gospel": "Luke 2:1-14 (15-20)"
+    "gospel": "Luke 2:1-14 (15-20)",
+    "feast": "Christmas Day"
   },
   "christmas_1": {
     "name": "First Sunday after Christmas Day",
@@ -61,7 +62,8 @@
     "old_testament": "Isaiah 60:1-6",
     "psalm": "Psalm 72:1-7, 10-14",
     "epistle": "Ephesians 3:1-12",
-    "gospel": "Matthew 2:1-12"
+    "gospel": "Matthew 2:1-12",
+    "feast": "Epiphany of the Lord"
   },
   "epiphany_1": {
     "name": "Baptism of the Lord (First Sunday after the Epiphany)",
@@ -69,7 +71,8 @@
     "old_testament": "Isaiah 42:1-9",
     "psalm": "Psalm 29",
     "epistle": "Acts 10:34-43",
-    "gospel": "Matthew 3:13-17"
+    "gospel": "Matthew 3:13-17",
+    "feast": "Baptism of the Lord"
   },
   "epiphany_2": {
     "name": "Second Sunday after the Epiphany",
@@ -109,7 +112,9 @@
     "old_testament": "Exodus 24:12-18",
     "psalm": "Psalm 2 (or Psalm 99)",
     "epistle": "2 Peter 1:16-21",
-    "gospel": "Matthew 17:1-9"
+    "gospel": "Matthew 17:1-9",
+    "feast": "Transfiguration Sunday",
+    "fast": "Ash Wednesday this week (Feb 18)"
   },
   "lent_1": {
     "name": "First Sunday in Lent",
@@ -157,7 +162,9 @@
     "old_testament": "Isaiah 50:4-9a",
     "psalm": "Psalm 31:9-16 (Passion) / Psalm 118:1-2, 19-29 (Palms)",
     "epistle": "Philippians 2:5-11",
-    "gospel": "Matthew 21:1-11 (Palms) / Matthew 26:14–27:66 or Matthew 27:11-54 (Passion)"
+    "gospel": "Matthew 21:1-11 (Palms) / Matthew 26:14–27:66 or Matthew 27:11-54 (Passion)",
+    "feast": "Palm Sunday",
+    "fast": "Holy Week begins — Maundy Thursday (Apr 2), Good Friday (Apr 3)"
   },
   "easter_1": {
     "name": "Easter Day (Resurrection of the Lord)",
@@ -165,7 +172,8 @@
     "old_testament": "Acts 10:34-43 (or Jeremiah 31:1-6)",
     "psalm": "Psalm 118:1-2, 14-24",
     "epistle": "Colossians 3:1-4 (or Acts 10:34-43)",
-    "gospel": "John 20:1-18 (or Matthew 28:1-10)"
+    "gospel": "John 20:1-18 (or Matthew 28:1-10)",
+    "feast": "Easter Sunday — Resurrection of the Lord"
   },
   "easter_2": {
     "name": "Second Sunday of Easter",
@@ -205,7 +213,8 @@
     "old_testament": "Acts 17:22-31",
     "psalm": "Psalm 66:8-20",
     "epistle": "1 Peter 3:13-22",
-    "gospel": "John 14:15-21"
+    "gospel": "John 14:15-21",
+    "feast": "Ascension Thursday this week (May 14)"
   },
   "easter_7": {
     "name": "Seventh Sunday of Easter (Sunday after Ascension Day)",
@@ -221,7 +230,8 @@
     "old_testament": "Acts 2:1-21 (or Numbers 11:24-30)",
     "psalm": "Psalm 104:24-34, 35b",
     "epistle": "1 Corinthians 12:3b-13 (or Acts 2:1-21)",
-    "gospel": "John 20:19-23 (or John 7:37-39)"
+    "gospel": "John 20:19-23 (or John 7:37-39)",
+    "feast": "Pentecost Sunday"
   },
   "trinity_sunday": {
     "name": "Trinity Sunday (First Sunday after Pentecost)",
@@ -229,206 +239,209 @@
     "old_testament": "Genesis 1:1–2:4a",
     "psalm": "Psalm 8",
     "epistle": "2 Corinthians 13:11-13",
-    "gospel": "Matthew 28:16-20"
+    "gospel": "Matthew 28:16-20",
+    "feast": "Trinity Sunday"
   },
   "pentecost_2": {
-    "name": "Second Sunday after Pentecost (Proper 4)",
+    "name": "Second Sunday after Pentecost (Proper 5)",
     "date": "2026-06-07",
-    "old_testament": "Genesis 6:9-22; 7:24; 8:14-19",
-    "psalm": "Psalm 46",
-    "epistle": "Romans 1:16-17; 3:22b-28 (29-31)",
-    "gospel": "Matthew 7:21-29"
-  },
-  "pentecost_3": {
-    "name": "Third Sunday after Pentecost (Proper 5)",
-    "date": "2026-06-14",
     "old_testament": "Genesis 12:1-9",
     "psalm": "Psalm 33:1-12",
     "epistle": "Romans 4:13-25",
     "gospel": "Matthew 9:9-13, 18-26"
   },
-  "pentecost_4": {
-    "name": "Fourth Sunday after Pentecost (Proper 6)",
-    "date": "2026-06-21",
+  "pentecost_3": {
+    "name": "Third Sunday after Pentecost (Proper 6)",
+    "date": "2026-06-14",
     "old_testament": "Genesis 18:1-15 (21:1-7)",
     "psalm": "Psalm 116:1-2, 12-19",
     "epistle": "Romans 5:1-8",
     "gospel": "Matthew 9:35–10:8 (9-23)"
   },
-  "pentecost_5": {
-    "name": "Fifth Sunday after Pentecost (Proper 7)",
-    "date": "2026-06-28",
+  "pentecost_4": {
+    "name": "Fourth Sunday after Pentecost (Proper 7)",
+    "date": "2026-06-21",
     "old_testament": "Genesis 21:8-21",
     "psalm": "Psalm 86:1-10, 16-17",
     "epistle": "Romans 6:1b-11",
     "gospel": "Matthew 10:24-39"
   },
-  "pentecost_6": {
-    "name": "Sixth Sunday after Pentecost (Proper 8)",
-    "date": "2026-07-05",
+  "pentecost_5": {
+    "name": "Fifth Sunday after Pentecost (Proper 8)",
+    "date": "2026-06-28",
     "old_testament": "Genesis 22:1-14",
     "psalm": "Psalm 13",
     "epistle": "Romans 6:12-23",
     "gospel": "Matthew 10:40-42"
   },
-  "pentecost_7": {
-    "name": "Seventh Sunday after Pentecost (Proper 9)",
-    "date": "2026-07-12",
+  "pentecost_6": {
+    "name": "Sixth Sunday after Pentecost (Proper 9)",
+    "date": "2026-07-05",
     "old_testament": "Genesis 24:34-38, 42-49, 58-67",
     "psalm": "Psalm 45:10-17 (or Song of Solomon 2:8-13)",
     "epistle": "Romans 7:15-25a",
     "gospel": "Matthew 11:16-19, 25-30"
   },
-  "pentecost_8": {
-    "name": "Eighth Sunday after Pentecost (Proper 10)",
-    "date": "2026-07-19",
+  "pentecost_7": {
+    "name": "Seventh Sunday after Pentecost (Proper 10)",
+    "date": "2026-07-12",
     "old_testament": "Genesis 25:19-34",
     "psalm": "Psalm 119:105-112",
     "epistle": "Romans 8:1-11",
     "gospel": "Matthew 13:1-9, 18-23"
   },
-  "pentecost_9": {
-    "name": "Ninth Sunday after Pentecost (Proper 11)",
-    "date": "2026-07-26",
+  "pentecost_8": {
+    "name": "Eighth Sunday after Pentecost (Proper 11)",
+    "date": "2026-07-19",
     "old_testament": "Genesis 28:10-19a",
     "psalm": "Psalm 139:1-12, 23-24",
     "epistle": "Romans 8:12-25",
     "gospel": "Matthew 13:24-30, 36-43"
   },
-  "pentecost_10": {
-    "name": "Tenth Sunday after Pentecost (Proper 12)",
-    "date": "2026-08-02",
+  "pentecost_9": {
+    "name": "Ninth Sunday after Pentecost (Proper 12)",
+    "date": "2026-07-26",
     "old_testament": "Genesis 29:15-28",
     "psalm": "Psalm 128",
     "epistle": "Romans 8:26-39",
     "gospel": "Matthew 13:31-33, 44-52"
   },
-  "pentecost_11": {
-    "name": "Eleventh Sunday after Pentecost (Proper 13)",
-    "date": "2026-08-09",
+  "pentecost_10": {
+    "name": "Tenth Sunday after Pentecost (Proper 13)",
+    "date": "2026-08-02",
     "old_testament": "Genesis 32:22-31",
     "psalm": "Psalm 17:1-7, 15",
     "epistle": "Romans 9:1-5",
     "gospel": "Matthew 14:13-21"
   },
-  "pentecost_12": {
-    "name": "Twelfth Sunday after Pentecost (Proper 14)",
-    "date": "2026-08-16",
+  "pentecost_11": {
+    "name": "Eleventh Sunday after Pentecost (Proper 14)",
+    "date": "2026-08-09",
     "old_testament": "Genesis 37:1-4, 12-28",
     "psalm": "Psalm 105:1-6, 16-22, 45b",
     "epistle": "Romans 10:5-15",
     "gospel": "Matthew 14:22-33"
   },
-  "pentecost_13": {
-    "name": "Thirteenth Sunday after Pentecost (Proper 15)",
-    "date": "2026-08-23",
+  "pentecost_12": {
+    "name": "Twelfth Sunday after Pentecost (Proper 15)",
+    "date": "2026-08-16",
     "old_testament": "Genesis 45:1-15",
     "psalm": "Psalm 133",
     "epistle": "Romans 11:1-2a, 29-32",
     "gospel": "Matthew 15:(10-20) 21-28"
   },
-  "pentecost_14": {
-    "name": "Fourteenth Sunday after Pentecost (Proper 16)",
-    "date": "2026-08-30",
+  "pentecost_13": {
+    "name": "Thirteenth Sunday after Pentecost (Proper 16)",
+    "date": "2026-08-23",
     "old_testament": "Exodus 1:8–2:10",
     "psalm": "Psalm 124",
     "epistle": "Romans 12:1-8",
     "gospel": "Matthew 16:13-20"
   },
-  "pentecost_15": {
-    "name": "Fifteenth Sunday after Pentecost (Proper 17)",
-    "date": "2026-09-06",
+  "pentecost_14": {
+    "name": "Fourteenth Sunday after Pentecost (Proper 17)",
+    "date": "2026-08-30",
     "old_testament": "Exodus 3:1-15",
     "psalm": "Psalm 105:1-6, 23-26, 45c",
     "epistle": "Romans 12:9-21",
     "gospel": "Matthew 16:21-28"
   },
-  "pentecost_16": {
-    "name": "Sixteenth Sunday after Pentecost (Proper 18)",
-    "date": "2026-09-13",
+  "pentecost_15": {
+    "name": "Fifteenth Sunday after Pentecost (Proper 18)",
+    "date": "2026-09-06",
     "old_testament": "Exodus 12:1-14",
     "psalm": "Psalm 149",
     "epistle": "Romans 13:8-14",
     "gospel": "Matthew 18:15-20"
   },
-  "pentecost_17": {
-    "name": "Seventeenth Sunday after Pentecost (Proper 19)",
-    "date": "2026-09-20",
+  "pentecost_16": {
+    "name": "Sixteenth Sunday after Pentecost (Proper 19)",
+    "date": "2026-09-13",
     "old_testament": "Exodus 14:19-31",
     "psalm": "Psalm 114 (or Exodus 15:1b-11, 20-21)",
     "epistle": "Romans 14:1-12",
     "gospel": "Matthew 18:21-35"
   },
-  "pentecost_18": {
-    "name": "Eighteenth Sunday after Pentecost (Proper 20)",
-    "date": "2026-09-27",
+  "pentecost_17": {
+    "name": "Seventeenth Sunday after Pentecost (Proper 20)",
+    "date": "2026-09-20",
     "old_testament": "Exodus 16:2-15",
     "psalm": "Psalm 105:1-6, 37-45",
     "epistle": "Philippians 1:21-30",
     "gospel": "Matthew 20:1-16"
   },
-  "pentecost_19": {
-    "name": "Nineteenth Sunday after Pentecost (Proper 21)",
-    "date": "2026-10-04",
+  "pentecost_18": {
+    "name": "Eighteenth Sunday after Pentecost (Proper 21)",
+    "date": "2026-09-27",
     "old_testament": "Exodus 17:1-7",
     "psalm": "Psalm 78:1-4, 12-16",
     "epistle": "Philippians 2:1-13",
     "gospel": "Matthew 21:23-32"
   },
-  "pentecost_20": {
-    "name": "Twentieth Sunday after Pentecost (Proper 22)",
-    "date": "2026-10-11",
+  "pentecost_19": {
+    "name": "Nineteenth Sunday after Pentecost (Proper 22)",
+    "date": "2026-10-04",
     "old_testament": "Exodus 20:1-4, 7-9, 12-20",
     "psalm": "Psalm 19",
     "epistle": "Philippians 3:4b-14",
     "gospel": "Matthew 21:33-46"
   },
-  "pentecost_21": {
-    "name": "Twenty-first Sunday after Pentecost (Proper 23)",
-    "date": "2026-10-18",
+  "pentecost_20": {
+    "name": "Twentieth Sunday after Pentecost (Proper 23)",
+    "date": "2026-10-11",
     "old_testament": "Exodus 32:1-14",
     "psalm": "Psalm 106:1-6, 19-23",
     "epistle": "Philippians 4:1-9",
     "gospel": "Matthew 22:1-14"
   },
-  "pentecost_22": {
-    "name": "Twenty-second Sunday after Pentecost (Proper 24)",
-    "date": "2026-10-25",
+  "pentecost_21": {
+    "name": "Twenty-first Sunday after Pentecost (Proper 24)",
+    "date": "2026-10-18",
     "old_testament": "Exodus 33:12-23",
     "psalm": "Psalm 99",
     "epistle": "1 Thessalonians 1:1-10",
     "gospel": "Matthew 22:15-22"
   },
-  "pentecost_23": {
-    "name": "Twenty-third Sunday after Pentecost (Proper 25)",
-    "date": "2026-11-01",
+  "pentecost_22": {
+    "name": "Twenty-second Sunday after Pentecost (Proper 25)",
+    "date": "2026-10-25",
     "old_testament": "Deuteronomy 34:1-12",
     "psalm": "Psalm 90:1-6, 13-17",
     "epistle": "1 Thessalonians 2:1-8",
     "gospel": "Matthew 22:34-46"
   },
-  "pentecost_24": {
-    "name": "Twenty-fourth Sunday after Pentecost (Proper 26)",
-    "date": "2026-11-08",
+  "pentecost_23": {
+    "name": "Twenty-third Sunday after Pentecost (Proper 26)",
+    "date": "2026-11-01",
     "old_testament": "Joshua 3:7-17",
     "psalm": "Psalm 107:1-7, 33-37",
     "epistle": "1 Thessalonians 2:9-13",
-    "gospel": "Matthew 23:1-12"
+    "gospel": "Matthew 23:1-12",
+    "feast": "All Saints' Day"
   },
-  "pentecost_25": {
-    "name": "Twenty-fifth Sunday after Pentecost (Proper 27)",
-    "date": "2026-11-15",
+  "pentecost_24": {
+    "name": "Twenty-fourth Sunday after Pentecost (Proper 27)",
+    "date": "2026-11-08",
     "old_testament": "Joshua 24:1-3a, 14-25",
     "psalm": "Psalm 78:1-7",
     "epistle": "1 Thessalonians 4:13-18",
     "gospel": "Matthew 25:1-13"
   },
-  "pentecost_26": {
-    "name": "Twenty-sixth Sunday after Pentecost (Proper 28)",
-    "date": "2026-11-22",
+  "pentecost_25": {
+    "name": "Twenty-fifth Sunday after Pentecost (Proper 28)",
+    "date": "2026-11-15",
     "old_testament": "Judges 4:1-7",
     "psalm": "Psalm 123",
     "epistle": "1 Thessalonians 5:1-11",
     "gospel": "Matthew 25:14-30"
+  },
+  "pentecost_26": {
+    "name": "Christ the King / Reign of Christ (Proper 29)",
+    "date": "2026-11-22",
+    "old_testament": "Ezekiel 34:11-16, 20-24",
+    "psalm": "Psalm 100",
+    "epistle": "Ephesians 1:15-23",
+    "gospel": "Matthew 25:31-46",
+    "feast": "Christ the King Sunday"
   }
 }

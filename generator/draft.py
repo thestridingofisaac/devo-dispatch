@@ -7,6 +7,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
 
 from liturgical.calendar import (
+    format_date,
     get_lords_day,
     get_week_name,
     get_liturgical_season,
@@ -14,7 +15,7 @@ from liturgical.calendar import (
     get_upcoming_sundays,
     _liturgical_year,
 )
-from catechisms.loader import load_catechism, get_lords_day_content
+from catechisms.loader import load_catechism, get_lords_day_content, get_rotation_number
 from lectionary.rcl import get_readings, get_rcl_year_letter
 
 _TEMPLATES_DIR = Path(__file__).parent.parent / "templates"
@@ -35,7 +36,9 @@ def generate_draft(target: date) -> str:
     # --- Catechism ---
     lords_day_num = get_lords_day(target)
     catechism_data = load_catechism(target.year)
-    questions = get_lords_day_content(catechism_data, lords_day_num)
+    questions = get_lords_day_content(
+        catechism_data, lords_day_num, get_rotation_number(target)
+    )
 
     # --- Lectionary ---
     readings = get_readings(target)
@@ -62,7 +65,7 @@ def generate_draft(target: date) -> str:
 
     return template.render(
         lords_day=lords_day_num,
-        date_formatted=target.strftime("%B %#d, %Y"),
+        date_formatted=format_date(target),
         week_name=week_name,
         liturgical_season=liturgical_season,
         ordinal_day=ordinal_day,

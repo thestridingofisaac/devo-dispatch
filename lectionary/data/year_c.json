@@ -1,0 +1,455 @@
+{
+  "advent_1": {
+    "name": "First Sunday of Advent",
+    "date": "2027-11-28",
+    "old_testament": "Jeremiah 33:14-16",
+    "psalm": "Psalm 25:1-10",
+    "epistle": "1 Thessalonians 3:9-13",
+    "gospel": "Luke 21:25-36"
+  },
+  "advent_2": {
+    "name": "Second Sunday of Advent",
+    "date": "2027-12-05",
+    "old_testament": "Malachi 3:1-4",
+    "psalm": "Luke 1:68-79",
+    "epistle": "Philippians 1:3-11",
+    "gospel": "Luke 3:1-6"
+  },
+  "advent_3": {
+    "name": "Third Sunday of Advent",
+    "date": "2027-12-12",
+    "old_testament": "Zephaniah 3:14-20",
+    "psalm": "Isaiah 12:2-6",
+    "epistle": "Philippians 4:4-7",
+    "gospel": "Luke 3:7-18"
+  },
+  "advent_4": {
+    "name": "Fourth Sunday of Advent",
+    "date": "2027-12-19",
+    "old_testament": "Micah 5:2-5a",
+    "psalm": "Luke 1:46b-55",
+    "epistle": "Hebrews 10:5-10",
+    "gospel": "Luke 1:39-45 (46-55)"
+  },
+  "christmas_day": {
+    "name": "Christmas Day",
+    "date": "2027-12-25",
+    "old_testament": "Isaiah 9:2-7",
+    "psalm": "Psalm 96",
+    "epistle": "Titus 2:11-14",
+    "gospel": "Luke 2:1-14 (15-20)",
+    "feast": "Christmas Day"
+  },
+  "christmas_1": {
+    "name": "First Sunday after Christmas",
+    "date": "2027-12-26",
+    "old_testament": "1 Samuel 2:18-20, 26",
+    "psalm": "Psalm 148",
+    "epistle": "Colossians 3:12-17",
+    "gospel": "Luke 2:41-52"
+  },
+  "christmas_2": {
+    "name": "Second Sunday after Christmas Day",
+    "date": "2028-01-02",
+    "old_testament": "Jeremiah 31:7-14",
+    "psalm": "Psalm 147:12-20 (or Wisdom of Solomon 10:15-21)",
+    "epistle": "Ephesians 1:3-14",
+    "gospel": "John 1:(1-9) 10-18"
+  },
+  "epiphany_day": {
+    "name": "Epiphany of the Lord",
+    "date": "2028-01-06",
+    "old_testament": "Isaiah 60:1-6",
+    "psalm": "Psalm 72:1-7, 10-14",
+    "epistle": "Ephesians 3:1-12",
+    "gospel": "Matthew 2:1-12",
+    "feast": "Epiphany of the Lord"
+  },
+  "epiphany_1": {
+    "name": "Baptism of the Lord",
+    "date": "2028-01-09",
+    "old_testament": "Isaiah 43:1-7",
+    "psalm": "Psalm 29",
+    "epistle": "Acts 8:14-17",
+    "gospel": "Luke 3:15-17, 21-22",
+    "feast": "Baptism of the Lord"
+  },
+  "epiphany_2": {
+    "name": "Second Sunday after Epiphany",
+    "date": "2028-01-16",
+    "old_testament": "Isaiah 62:1-5",
+    "psalm": "Psalm 36:5-10",
+    "epistle": "1 Corinthians 12:1-11",
+    "gospel": "John 2:1-11"
+  },
+  "epiphany_3": {
+    "name": "Third Sunday after Epiphany",
+    "date": "2028-01-23",
+    "old_testament": "Nehemiah 8:1-3, 5-6, 8-10",
+    "psalm": "Psalm 19",
+    "epistle": "1 Corinthians 12:12-31a",
+    "gospel": "Luke 4:14-21"
+  },
+  "epiphany_4": {
+    "name": "Fourth Sunday after Epiphany",
+    "date": "2028-01-30",
+    "old_testament": "Jeremiah 1:4-10",
+    "psalm": "Psalm 71:1-6",
+    "epistle": "1 Corinthians 13:1-13",
+    "gospel": "Luke 4:21-30"
+  },
+  "epiphany_5": {
+    "name": "Fifth Sunday after Epiphany",
+    "date": "2028-02-06",
+    "old_testament": "Isaiah 6:1-8 (9-13)",
+    "psalm": "Psalm 138",
+    "epistle": "1 Corinthians 15:1-11",
+    "gospel": "Luke 5:1-11"
+  },
+  "epiphany_6": {
+    "name": "Sixth Sunday after Epiphany",
+    "date": "2028-02-13",
+    "old_testament": "Jeremiah 17:5-10",
+    "psalm": "Psalm 1",
+    "epistle": "1 Corinthians 15:12-20",
+    "gospel": "Luke 6:17-26"
+  },
+  "epiphany_7": {
+    "name": "Seventh Sunday after Epiphany",
+    "date": "2028-02-20",
+    "old_testament": "Genesis 45:3-11, 15",
+    "psalm": "Psalm 37:1-11, 39-40",
+    "epistle": "1 Corinthians 15:35-38, 42-50",
+    "gospel": "Luke 6:27-38"
+  },
+  "epiphany_8": {
+    "name": "Transfiguration Sunday",
+    "date": "2028-02-27",
+    "old_testament": "Exodus 34:29-35",
+    "psalm": "Psalm 99",
+    "epistle": "2 Corinthians 3:12-4:2",
+    "gospel": "Luke 9:28-36 (37-43a)",
+    "feast": "Transfiguration Sunday",
+    "fast": "Ash Wednesday this week (Mar 1)"
+  },
+  "lent_1": {
+    "name": "First Sunday of Lent",
+    "date": "2028-03-05",
+    "old_testament": "Deuteronomy 26:1-11",
+    "psalm": "Psalm 91:1-2, 9-16",
+    "epistle": "Romans 10:8b-13",
+    "gospel": "Luke 4:1-13"
+  },
+  "lent_2": {
+    "name": "Second Sunday of Lent",
+    "date": "2028-03-12",
+    "old_testament": "Genesis 15:1-12, 17-18",
+    "psalm": "Psalm 27",
+    "epistle": "Philippians 3:17-4:1",
+    "gospel": "Luke 13:31-35"
+  },
+  "lent_3": {
+    "name": "Third Sunday of Lent",
+    "date": "2028-03-19",
+    "old_testament": "Isaiah 55:1-9",
+    "psalm": "Psalm 63:1-8",
+    "epistle": "1 Corinthians 10:1-13",
+    "gospel": "Luke 13:1-9"
+  },
+  "lent_4": {
+    "name": "Fourth Sunday of Lent",
+    "date": "2028-03-26",
+    "old_testament": "Joshua 5:9-12",
+    "psalm": "Psalm 32",
+    "epistle": "2 Corinthians 5:16-21",
+    "gospel": "Luke 15:1-3, 11b-32"
+  },
+  "lent_5": {
+    "name": "Fifth Sunday of Lent",
+    "date": "2028-04-02",
+    "old_testament": "Isaiah 43:16-21",
+    "psalm": "Psalm 126",
+    "epistle": "Philippians 3:4b-14",
+    "gospel": "John 12:1-8"
+  },
+  "palm_sunday": {
+    "name": "Palm Sunday",
+    "date": "2028-04-09",
+    "old_testament": "Isaiah 50:4-9a",
+    "psalm": "Psalm 118:1-2, 19-29",
+    "epistle": "Philippians 2:5-11",
+    "gospel": "Luke 19:28-40",
+    "feast": "Palm Sunday",
+    "fast": "Holy Week begins — Maundy Thursday (Apr 13), Good Friday (Apr 14)"
+  },
+  "easter_1": {
+    "name": "Easter Sunday",
+    "date": "2028-04-16",
+    "old_testament": "Acts 10:34-43",
+    "psalm": "Psalm 118:1-2, 14-24",
+    "epistle": "1 Corinthians 15:19-26",
+    "gospel": "Luke 24:1-12",
+    "feast": "Easter Sunday — Resurrection of the Lord"
+  },
+  "easter_2": {
+    "name": "Second Sunday of Easter",
+    "date": "2028-04-23",
+    "old_testament": "Acts 5:27-32",
+    "psalm": "Psalm 118:14-29",
+    "epistle": "Revelation 1:4-8",
+    "gospel": "John 20:19-31"
+  },
+  "easter_3": {
+    "name": "Third Sunday of Easter",
+    "date": "2028-04-30",
+    "old_testament": "Acts 9:1-6 (7-20)",
+    "psalm": "Psalm 30",
+    "epistle": "Revelation 5:11-14",
+    "gospel": "John 21:1-19"
+  },
+  "easter_4": {
+    "name": "Fourth Sunday of Easter",
+    "date": "2028-05-07",
+    "old_testament": "Acts 9:36-43",
+    "psalm": "Psalm 23",
+    "epistle": "Revelation 7:9-17",
+    "gospel": "John 10:22-30"
+  },
+  "easter_5": {
+    "name": "Fifth Sunday of Easter",
+    "date": "2028-05-14",
+    "old_testament": "Acts 11:1-18",
+    "psalm": "Psalm 148",
+    "epistle": "Revelation 21:1-6",
+    "gospel": "John 13:31-35"
+  },
+  "easter_6": {
+    "name": "Sixth Sunday of Easter",
+    "date": "2028-05-21",
+    "old_testament": "Acts 16:9-15",
+    "psalm": "Psalm 67",
+    "epistle": "Revelation 21:10, 22-22:5",
+    "gospel": "John 14:23-29",
+    "feast": "Ascension Thursday this week (May 25)"
+  },
+  "easter_7": {
+    "name": "Seventh Sunday of Easter",
+    "date": "2028-05-28",
+    "old_testament": "Acts 16:16-34",
+    "psalm": "Psalm 97",
+    "epistle": "Revelation 22:12-14, 16-17, 20-21",
+    "gospel": "John 17:20-26"
+  },
+  "pentecost_day": {
+    "name": "Day of Pentecost",
+    "date": "2028-06-04",
+    "old_testament": "Acts 2:1-21",
+    "psalm": "Psalm 104:24-34, 35b",
+    "epistle": "Romans 8:14-17",
+    "gospel": "John 14:8-17 (25-27)",
+    "feast": "Pentecost Sunday"
+  },
+  "trinity_sunday": {
+    "name": "Trinity Sunday",
+    "date": "2028-06-11",
+    "old_testament": "Proverbs 8:1-4, 22-31",
+    "psalm": "Psalm 8",
+    "epistle": "Romans 5:1-5",
+    "gospel": "John 16:12-15",
+    "feast": "Trinity Sunday"
+  },
+  "pentecost_2": {
+    "name": "Second Sunday after Pentecost (Proper 6)",
+    "date": "2028-06-18",
+    "old_testament": "1 Kings 21:1-10 (11-14) 15-21a",
+    "psalm": "Psalm 5:1-8",
+    "epistle": "Galatians 2:15-21",
+    "gospel": "Luke 7:36-8:3"
+  },
+  "pentecost_3": {
+    "name": "Third Sunday after Pentecost (Proper 7)",
+    "date": "2028-06-25",
+    "old_testament": "1 Kings 19:1-4 (5-7) 8-15a",
+    "psalm": "Psalm 42 and 43",
+    "epistle": "Galatians 3:23-29",
+    "gospel": "Luke 8:26-39"
+  },
+  "pentecost_4": {
+    "name": "Fourth Sunday after Pentecost (Proper 8)",
+    "date": "2028-07-02",
+    "old_testament": "2 Kings 2:1-2, 6-14",
+    "psalm": "Psalm 77:1-2, 11-20",
+    "epistle": "Galatians 5:1, 13-25",
+    "gospel": "Luke 9:51-62"
+  },
+  "pentecost_5": {
+    "name": "Fifth Sunday after Pentecost (Proper 9)",
+    "date": "2028-07-09",
+    "old_testament": "2 Kings 5:1-14",
+    "psalm": "Psalm 30",
+    "epistle": "Galatians 6:(1-6) 7-16",
+    "gospel": "Luke 10:1-11, 16-20"
+  },
+  "pentecost_6": {
+    "name": "Sixth Sunday after Pentecost (Proper 10)",
+    "date": "2028-07-16",
+    "old_testament": "Amos 7:7-17",
+    "psalm": "Psalm 82",
+    "epistle": "Colossians 1:1-14",
+    "gospel": "Luke 10:25-37"
+  },
+  "pentecost_7": {
+    "name": "Seventh Sunday after Pentecost (Proper 11)",
+    "date": "2028-07-23",
+    "old_testament": "Amos 8:1-12",
+    "psalm": "Psalm 52",
+    "epistle": "Colossians 1:15-28",
+    "gospel": "Luke 10:38-42"
+  },
+  "pentecost_8": {
+    "name": "Eighth Sunday after Pentecost (Proper 12)",
+    "date": "2028-07-30",
+    "old_testament": "Hosea 1:2-10",
+    "psalm": "Psalm 85",
+    "epistle": "Colossians 2:6-15 (16-19)",
+    "gospel": "Luke 11:1-13"
+  },
+  "pentecost_9": {
+    "name": "Ninth Sunday after Pentecost (Proper 13)",
+    "date": "2028-08-06",
+    "old_testament": "Hosea 11:1-11",
+    "psalm": "Psalm 107:1-9, 43",
+    "epistle": "Colossians 3:1-11",
+    "gospel": "Luke 12:13-21"
+  },
+  "pentecost_10": {
+    "name": "Tenth Sunday after Pentecost (Proper 14)",
+    "date": "2028-08-13",
+    "old_testament": "Isaiah 1:1, 10-20",
+    "psalm": "Psalm 50:1-8, 22-23",
+    "epistle": "Hebrews 11:1-3, 8-16",
+    "gospel": "Luke 12:32-40"
+  },
+  "pentecost_11": {
+    "name": "Eleventh Sunday after Pentecost (Proper 15)",
+    "date": "2028-08-20",
+    "old_testament": "Isaiah 5:1-7",
+    "psalm": "Psalm 80:1-2, 8-19",
+    "epistle": "Hebrews 11:29-12:2",
+    "gospel": "Luke 12:49-56"
+  },
+  "pentecost_12": {
+    "name": "Twelfth Sunday after Pentecost (Proper 16)",
+    "date": "2028-08-27",
+    "old_testament": "Jeremiah 1:4-10",
+    "psalm": "Psalm 71:1-6",
+    "epistle": "Hebrews 12:18-29",
+    "gospel": "Luke 13:10-17"
+  },
+  "pentecost_13": {
+    "name": "Thirteenth Sunday after Pentecost (Proper 17)",
+    "date": "2028-09-03",
+    "old_testament": "Jeremiah 2:4-13",
+    "psalm": "Psalm 81:1, 10-16",
+    "epistle": "Hebrews 13:1-8, 15-16",
+    "gospel": "Luke 14:1, 7-14"
+  },
+  "pentecost_14": {
+    "name": "Fourteenth Sunday after Pentecost (Proper 18)",
+    "date": "2028-09-10",
+    "old_testament": "Jeremiah 18:1-11",
+    "psalm": "Psalm 139:1-6, 13-18",
+    "epistle": "Philemon 1:1-21",
+    "gospel": "Luke 14:25-33"
+  },
+  "pentecost_15": {
+    "name": "Fifteenth Sunday after Pentecost (Proper 19)",
+    "date": "2028-09-17",
+    "old_testament": "Jeremiah 4:11-12, 22-28",
+    "psalm": "Psalm 14",
+    "epistle": "1 Timothy 1:12-17",
+    "gospel": "Luke 15:1-10"
+  },
+  "pentecost_16": {
+    "name": "Sixteenth Sunday after Pentecost (Proper 20)",
+    "date": "2028-09-24",
+    "old_testament": "Jeremiah 8:18-9:1",
+    "psalm": "Psalm 79:1-9",
+    "epistle": "1 Timothy 2:1-7",
+    "gospel": "Luke 16:1-13"
+  },
+  "pentecost_17": {
+    "name": "Seventeenth Sunday after Pentecost (Proper 21)",
+    "date": "2028-10-01",
+    "old_testament": "Jeremiah 32:1-3a, 6-15",
+    "psalm": "Psalm 91:1-6, 14-16",
+    "epistle": "1 Timothy 6:6-19",
+    "gospel": "Luke 16:19-31"
+  },
+  "pentecost_18": {
+    "name": "Eighteenth Sunday after Pentecost (Proper 22)",
+    "date": "2028-10-08",
+    "old_testament": "Lamentations 1:1-6",
+    "psalm": "Lamentations 3:19-26",
+    "epistle": "2 Timothy 1:1-14",
+    "gospel": "Luke 17:5-10"
+  },
+  "pentecost_19": {
+    "name": "Nineteenth Sunday after Pentecost (Proper 23)",
+    "date": "2028-10-15",
+    "old_testament": "Jeremiah 29:1, 4-7",
+    "psalm": "Psalm 66:1-12",
+    "epistle": "2 Timothy 2:8-15",
+    "gospel": "Luke 17:11-19"
+  },
+  "pentecost_20": {
+    "name": "Twentieth Sunday after Pentecost (Proper 24)",
+    "date": "2028-10-22",
+    "old_testament": "Jeremiah 31:27-34",
+    "psalm": "Psalm 119:97-104",
+    "epistle": "2 Timothy 3:14-4:5",
+    "gospel": "Luke 18:1-8"
+  },
+  "pentecost_21": {
+    "name": "Twenty-first Sunday after Pentecost (Proper 25)",
+    "date": "2028-10-29",
+    "old_testament": "Joel 2:23-32",
+    "psalm": "Psalm 65",
+    "epistle": "2 Timothy 4:6-8, 16-18",
+    "gospel": "Luke 18:9-14",
+    "feast": "All Saints' Day this week (Nov 1)"
+  },
+  "pentecost_22": {
+    "name": "Twenty-second Sunday after Pentecost (Proper 26)",
+    "date": "2028-11-05",
+    "old_testament": "Habakkuk 1:1-4; 2:1-4",
+    "psalm": "Psalm 119:137-144",
+    "epistle": "2 Thessalonians 1:1-4, 11-12",
+    "gospel": "Luke 19:1-10"
+  },
+  "pentecost_23": {
+    "name": "Twenty-third Sunday after Pentecost (Proper 27)",
+    "date": "2028-11-12",
+    "old_testament": "Haggai 1:15b-2:9",
+    "psalm": "Psalm 145:1-5, 17-21",
+    "epistle": "2 Thessalonians 2:1-5, 13-17",
+    "gospel": "Luke 20:27-38"
+  },
+  "pentecost_24": {
+    "name": "Twenty-fourth Sunday after Pentecost (Proper 28)",
+    "date": "2028-11-19",
+    "old_testament": "Isaiah 65:17-25",
+    "psalm": "Isaiah 12",
+    "epistle": "2 Thessalonians 3:6-13",
+    "gospel": "Luke 21:5-19"
+  },
+  "pentecost_25": {
+    "name": "Christ the King / Reign of Christ (Proper 29)",
+    "date": "2028-11-26",
+    "old_testament": "Jeremiah 23:1-6",
+    "psalm": "Luke 1:68-79",
+    "epistle": "Colossians 1:11-20",
+    "gospel": "Luke 23:33-43",
+    "feast": "Christ the King Sunday"
+  }
+}
