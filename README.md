@@ -131,9 +131,12 @@ file and add `"feast"` and/or `"fast"` keys to the appropriate week.
 
 ## Catechism formats
 
-**Heidelberg** (`heidelberg.json`): Organized into 52 Lord's Days, each with
-1–3 Q&As. The Lord's Day number is computed from the anchor date in
-`config.yaml`.
+**Heidelberg** (`heidelberg.json`): 52 Lord's Days, each with its own fixed set
+of Q&As (1–4 per week), grouped exactly as the Christian Reformed Church
+publishes them (https://www.crcna.org/welcome/beliefs/confessions/heidelberg-catechism).
+Lord's Day 1 is the first Sunday of every year, and nothing carries over from one
+year to the next. In a year with 53 Sundays (2028, 2034), the last one repeats
+Lord's Day 1.
 
 **Westminster Kids** (`westminster_kids.json`): 138 questions in a flat list.
 The script selects one question per Sunday, carrying on from year to year across
