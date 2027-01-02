@@ -1,6 +1,6 @@
 # Devo Dispatch Generator
 
-Generates a ready-to-edit Markdown draft for each week's Devo Dispatch newsletter.
+Generates each week's Devo Dispatch post, formatted to paste straight into Substack.
 
 ## Weekly workflow (the only thing you do each week)
 
@@ -9,18 +9,19 @@ cd C:\Users\iddev\devo-dispatch
 python main.py
 ```
 
-That's it. The output file (e.g. `dispatch_2026-06-07.md`) appears in the project folder.
+The post (e.g. `dispatch_2027-01-03.html`) is saved in the project folder and
+opens in your browser.
 
-**Then:**
+**Then, in a new Substack post:**
 
-1. Open the `.md` file in any text editor (or paste directly into Substack)
-2. **Post title** — use the bolded header: `Lord's Day [N]: [Date]`
-3. **Subtitle** — the italicized second line, e.g. `Second Sunday after Pentecost`
-4. Fill in `[Write your reflection here.]`
-5. Fill in `[Write your personal story here.]`
-6. Publish
+1. Click **Copy title** and paste it into the title field
+2. Click **Copy subtitle** and paste it into the subtitle field
+3. Click **Copy post** and paste it into the body
+4. Replace `[Write your reflection here.]` and `[Write your personal story here.]`
+5. Add your photos, tidy the "Looking Ahead" line, and publish
 
-If it's a feast or fast week, a 🕊️ or ✝️ note will already appear at the top — let it shape your reflection.
+The notes come through as plain `[1]`, `[2]`, `[3]` with the text at the bottom.
+To use Substack's own footnotes, insert them where the markers are.
 
 ---
 
@@ -38,7 +39,10 @@ pip install -r requirements.txt
 python main.py --date 2026-12-25
 
 # Write the file to a specific location
-python main.py --output C:\Users\iddev\Desktop\draft.md
+python main.py --output C:\Users\iddev\Desktop\draft.html
+
+# Don't open the browser
+python main.py --no-open
 ```
 
 ---
@@ -60,11 +64,12 @@ devo-dispatch/
 │   └── data/
 │       ├── year_a.json                      # RCL Year A — Advent 2025 through Advent 2026
 │       ├── year_b.json                      # RCL Year B — Advent 2026 through Advent 2027
-│       └── year_c.json                      # RCL Year C — Advent 2027 through Advent 2028
+│       ├── year_c.json                      # RCL Year C — Advent 2027 through Advent 2028
+│       └── daily.json                       # Monday–Saturday readings, Nov 2026 through Nov 2028
 ├── liturgical/
 │   └── calendar.py                          # All liturgical date math
 └── templates/
-    └── dispatch.md.j2                       # Edit to change output format
+    └── dispatch.html.j2                     # Edit to change output format
 ```
 
 ---
@@ -82,7 +87,7 @@ lords_day_anchors:
   2026: "2026-01-04"        # First Sunday of 2026 — used to count Lord's Days
   2027: "2027-01-03"        # Update each January with that year's first Sunday
 
-upcoming_weeks_count: 4     # How many weeks of "Looking Ahead" to show
+looking_ahead_days: 14      # How far "Looking Ahead" looks for feasts and fasts
 ```
 
 ---
@@ -102,30 +107,26 @@ catechisms:
 RCL data files for Years A, B and C are included, covering Advent 2025 through
 the end of November 2028. Each file is laid out for its specific dates: which
 readings fall on, say, the Third Sunday after Pentecost depends on when Easter
-is. When Year A returns in Advent 2028, re-check its weeks, dates and feast
-notes against https://lectionary.library.vanderbilt.edu/ before reusing it.
+is. When Year A returns in Advent 2028, re-check its weeks and dates
+against https://lectionary.library.vanderbilt.edu/ before reusing it.
 
 ---
 
-## Feast and fast notes
+## Readings
 
-Major feasts and fasts are annotated directly in the lectionary data files
-(`year_a.json`, `year_b.json`, `year_c.json`). When a Sunday has a feast or fast, the draft
-will automatically display it at the top:
+Sunday readings come from `year_a.json`, `year_b.json` and `year_c.json`.
+Monday to Saturday come from `daily.json`, which lists them by date, using the
+semi-continuous series. Both were taken from or checked against
+https://lectionary.library.vanderbilt.edu/. A weekday missing from `daily.json`
+shows `[Add readings]`; that applies to dates before November 30, 2026 and to
+March 21, 2028, which the site leaves out.
 
-```
-🕊️ Feast: Easter Sunday — Resurrection of the Lord
-✝️ Note: Holy Week — Maundy Thursday (Apr 2), Good Friday (Apr 3)
-```
+## Feasts and fasts
 
-Feasts currently annotated: Christmas, Epiphany, Baptism of the Lord,
-Transfiguration, Palm Sunday, Easter, Ascension, Pentecost, Trinity Sunday,
-All Saints' Day, Christ the King.
-
-Fasts/notes: Ash Wednesday week, Holy Week.
-
-To add or edit annotations, open the relevant `lectionary/data/year_X.json`
-file and add `"feast"` and/or `"fast"` keys to the appropriate week.
+"Looking Ahead" and the week's heading are worked out in `liturgical/calendar.py`.
+To add, rename or remove a feast that has a fixed date, edit `_FIXED_FEASTS`.
+To have a weekday feast share the heading (as in "Fourth Sunday in Advent /
+Nativity of the Lord"), add its name to `_HEADING_FEASTS`.
 
 ---
 

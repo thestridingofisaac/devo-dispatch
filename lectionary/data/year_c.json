@@ -37,8 +37,7 @@
     "old_testament": "Isaiah 9:2-7",
     "psalm": "Psalm 96",
     "epistle": "Titus 2:11-14",
-    "gospel": "Luke 2:1-14 (15-20)",
-    "feast": "Christmas Day"
+    "gospel": "Luke 2:1-14 (15-20)"
   },
   "christmas_1": {
     "name": "First Sunday after Christmas",
@@ -62,8 +61,7 @@
     "old_testament": "Isaiah 60:1-6",
     "psalm": "Psalm 72:1-7, 10-14",
     "epistle": "Ephesians 3:1-12",
-    "gospel": "Matthew 2:1-12",
-    "feast": "Epiphany of the Lord"
+    "gospel": "Matthew 2:1-12"
   },
   "epiphany_1": {
     "name": "Baptism of the Lord",
@@ -71,8 +69,7 @@
     "old_testament": "Isaiah 43:1-7",
     "psalm": "Psalm 29",
     "epistle": "Acts 8:14-17",
-    "gospel": "Luke 3:15-17, 21-22",
-    "feast": "Baptism of the Lord"
+    "gospel": "Luke 3:15-17, 21-22"
   },
   "epiphany_2": {
     "name": "Second Sunday after Epiphany",
@@ -128,9 +125,7 @@
     "old_testament": "Exodus 34:29-35",
     "psalm": "Psalm 99",
     "epistle": "2 Corinthians 3:12-4:2",
-    "gospel": "Luke 9:28-36 (37-43a)",
-    "feast": "Transfiguration Sunday",
-    "fast": "Ash Wednesday this week (Mar 1)"
+    "gospel": "Luke 9:28-36 (37-43a)"
   },
   "lent_1": {
     "name": "First Sunday of Lent",
@@ -178,9 +173,7 @@
     "old_testament": "Isaiah 50:4-9a",
     "psalm": "Psalm 118:1-2, 19-29",
     "epistle": "Philippians 2:5-11",
-    "gospel": "Luke 19:28-40",
-    "feast": "Palm Sunday",
-    "fast": "Holy Week begins — Maundy Thursday (Apr 13), Good Friday (Apr 14)"
+    "gospel": "Luke 19:28-40"
   },
   "easter_1": {
     "name": "Easter Sunday",
@@ -188,8 +181,7 @@
     "old_testament": "Acts 10:34-43",
     "psalm": "Psalm 118:1-2, 14-24",
     "epistle": "1 Corinthians 15:19-26",
-    "gospel": "Luke 24:1-12",
-    "feast": "Easter Sunday — Resurrection of the Lord"
+    "gospel": "Luke 24:1-12"
   },
   "easter_2": {
     "name": "Second Sunday of Easter",
@@ -229,8 +221,7 @@
     "old_testament": "Acts 16:9-15",
     "psalm": "Psalm 67",
     "epistle": "Revelation 21:10, 22-22:5",
-    "gospel": "John 14:23-29",
-    "feast": "Ascension Thursday this week (May 25)"
+    "gospel": "John 14:23-29"
   },
   "easter_7": {
     "name": "Seventh Sunday of Easter",
@@ -246,8 +237,7 @@
     "old_testament": "Acts 2:1-21",
     "psalm": "Psalm 104:24-34, 35b",
     "epistle": "Romans 8:14-17",
-    "gospel": "John 14:8-17 (25-27)",
-    "feast": "Pentecost Sunday"
+    "gospel": "John 14:8-17 (25-27)"
   },
   "trinity_sunday": {
     "name": "Trinity Sunday",
@@ -255,8 +245,7 @@
     "old_testament": "Proverbs 8:1-4, 22-31",
     "psalm": "Psalm 8",
     "epistle": "Romans 5:1-5",
-    "gospel": "John 16:12-15",
-    "feast": "Trinity Sunday"
+    "gospel": "John 16:12-15"
   },
   "pentecost_2": {
     "name": "Second Sunday after Pentecost (Proper 6)",
@@ -416,8 +405,7 @@
     "old_testament": "Joel 2:23-32",
     "psalm": "Psalm 65",
     "epistle": "2 Timothy 4:6-8, 16-18",
-    "gospel": "Luke 18:9-14",
-    "feast": "All Saints' Day this week (Nov 1)"
+    "gospel": "Luke 18:9-14"
   },
   "pentecost_22": {
     "name": "Twenty-second Sunday after Pentecost (Proper 26)",
@@ -449,7 +437,6 @@
     "old_testament": "Jeremiah 23:1-6",
     "psalm": "Luke 1:68-79",
     "epistle": "Colossians 1:11-20",
-    "gospel": "Luke 23:33-43",
-    "feast": "Christ the King Sunday"
+    "gospel": "Luke 23:33-43"
   }
 }

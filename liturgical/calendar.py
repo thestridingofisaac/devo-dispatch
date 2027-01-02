@@ -190,8 +190,20 @@ def get_week_id(target: date) -> str:
 
 
 def get_week_name(target: date) -> str:
-    """Return a human-readable liturgical week name, e.g. 'First Sunday of Lent'."""
-    _ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh"]
+    """
+    Return a human-readable liturgical week name, e.g. 'First Sunday in Lent'.
+    Sundays with a name of their own ('Transfiguration Sunday') use that instead.
+    """
+    _ORDINALS = (
+        "First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth Eleventh "
+        "Twelfth Thirteenth Fourteenth Fifteenth Sixteenth Seventeenth Eighteenth "
+        "Nineteenth Twentieth Twenty-First Twenty-Second Twenty-Third Twenty-Fourth "
+        "Twenty-Fifth Twenty-Sixth Twenty-Seventh Twenty-Eighth"
+    ).split()
+
+    special = _named_sundays(_liturgical_year(target)).get(target)
+    if special:
+        return special
 
     week_id = get_week_id(target)
 
@@ -199,22 +211,16 @@ def get_week_name(target: date) -> str:
         return "Christmas Day"
     if week_id == "epiphany_day":
         return "Epiphany of the Lord"
-    if week_id == "palm_sunday":
-        return "Palm Sunday"
-    if week_id == "pentecost_day":
-        return "Day of Pentecost"
-    if week_id == "trinity_sunday":
-        return "Trinity Sunday"
 
     prefix, _, num = week_id.rpartition("_")
     n = int(num)
-    ordinal = _ORDINALS[n - 1] if n <= len(_ORDINALS) else f"{n}th"
+    ordinal = _ORDINALS[n - 1]
 
     season_names = {
-        "advent": "Sunday of Advent",
+        "advent": "Sunday in Advent",
         "christmas": "Sunday after Christmas",
         "epiphany": "Sunday after Epiphany",
-        "lent": "Sunday of Lent",
+        "lent": "Sunday in Lent",
         "easter": "Sunday of Easter",
         "pentecost": "Sunday after Pentecost",
     }
@@ -225,50 +231,128 @@ def get_week_name(target: date) -> str:
     return week_id.replace("_", " ").title()
 
 
-def get_liturgical_season(target: date) -> str:
-    """Return the liturgical season name, e.g. 'Advent', 'Lent', 'Ordinary Time'."""
-    week_id = get_week_id(target)
-    if week_id.startswith("advent"):
-        return "Advent"
-    if week_id in ("christmas_day",) or week_id.startswith("christmas"):
-        return "Christmas"
-    if week_id in ("epiphany_day",) or week_id.startswith("epiphany"):
-        return "Epiphany"
-    if week_id == "palm_sunday" or week_id.startswith("lent"):
-        return "Lent"
-    if week_id.startswith("easter"):
-        return "Easter"
-    if week_id in ("pentecost_day", "trinity_sunday") or week_id.startswith("pentecost"):
-        return "Ordinary Time"
-    return "Ordinary Time"
-
-
-def get_ordinal_day(target: date) -> int:
-    """Days since First Sunday of Advent (liturgical year start), 1-indexed."""
-    advent_start = get_key_dates(_liturgical_year(target))["advent_start"]
-    return (target - advent_start).days + 1
-
-
 # ---------------------------------------------------------------------------
-# Upcoming Sundays
+# Feasts and fasts
 # ---------------------------------------------------------------------------
+
+# Feasts that fall on the same date every year: (month, day) -> name.
+_FIXED_FEASTS = {
+    (1, 1): "the Circumcision of Our Lord",
+    (1, 6): "the Epiphany of the Lord",
+    (1, 25): "the Conversion of St. Paul",
+    (2, 2): "the Presentation of the Lord",
+    (3, 19): "St. Joseph",
+    (3, 25): "the Annunciation of the Lord",
+    (4, 25): "St. Mark the Evangelist",
+    (5, 3): "Sts. Philip and James",
+    (5, 14): "St. Matthias",
+    (5, 31): "the Visitation",
+    (6, 24): "the Nativity of St. John the Baptist",
+    (6, 29): "Sts. Peter and Paul",
+    (7, 3): "St. Thomas",
+    (7, 22): "St. Mary Magdalene",
+    (7, 25): "St. James",
+    (8, 6): "the Transfiguration of the Lord",
+    (8, 10): "St. Lawrence",
+    (8, 24): "St. Bartholomew",
+    (9, 14): "the Exaltation of the Holy Cross",
+    (9, 21): "St. Matthew",
+    (9, 29): "St. Michael and All Angels",
+    (10, 18): "St. Luke the Evangelist",
+    (10, 28): "Sts. Simon and Jude",
+    (10, 31): "Reformation Day",
+    (11, 1): "All Saints’ Day",
+    (11, 30): "St. Andrew",
+    (12, 25): "the Nativity of the Lord",
+    (12, 26): "St. Stephen",
+    (12, 27): "St. John the Evangelist",
+    (12, 28): "the Holy Innocents",
+}
+
+# Weekday feasts and fasts important enough to share the week's heading.
+_HEADING_FEASTS = {
+    "the Nativity of the Lord",
+    "the Epiphany of the Lord",
+    "Ash Wednesday",
+    "the Ascension of the Lord",
+    "All Saints’ Day",
+}
+
+
+def _named_sundays(lit_year: int) -> dict:
+    """Return {date: name} for the Sundays that have a name of their own."""
+    kd = get_key_dates(lit_year)
+    epiphany = kd["epiphany"]
+    return {
+        epiphany + timedelta(days=6 - epiphany.weekday() or 7): "Baptism of the Lord",
+        kd["ash_wednesday"] - timedelta(days=3): "Transfiguration Sunday",
+        kd["palm_sunday"]: "Palm Sunday",
+        kd["easter"]: "Easter Sunday",
+        kd["pentecost"]: "Day of Pentecost",
+        kd["trinity_sunday"]: "Trinity Sunday",
+        kd["next_advent_start"] - timedelta(weeks=1): "Christ the King Sunday",
+    }
+
+
+def get_feast(day: date) -> str:
+    """Return the name of the feast or fast on `day`, or an empty string."""
+    kd = get_key_dates(day.year)
+    easter_date = kd["easter"]
+
+    movable = {
+        kd["ash_wednesday"]: "Ash Wednesday",
+        easter_date - timedelta(days=3): "Maundy Thursday",
+        easter_date - timedelta(days=2): "Good Friday",
+        kd["ascension"]: "the Ascension of the Lord",
+    }
+    if day in movable:
+        return movable[day]
+
+    named = _named_sundays(_liturgical_year(day)).get(day)
+    if named:
+        return named if named.endswith("Sunday") else f"the {named}"
+
+    # Fixed feasts give way to Holy Week and Easter Week. The Annunciation moves
+    # to the Monday after; the others are left out.
+    octave_end = easter_date + timedelta(weeks=1)
+    if kd["palm_sunday"] <= day <= octave_end:
+        return ""
+    if day == octave_end + timedelta(days=1):
+        if kd["palm_sunday"] <= date(day.year, 3, 25) <= octave_end:
+            return "the Annunciation of the Lord"
+    return _FIXED_FEASTS.get((day.month, day.day), "")
+
+
+def get_week_heading(target: date) -> str:
+    """
+    Return the week's name plus any major feast or fast in the six days after
+    it, e.g. 'Fourth Sunday in Advent / Nativity of the Lord'.
+    """
+    names = [get_week_name(target)]
+    for offset in range(7):
+        feast = get_feast(target + timedelta(days=offset))
+        if feast in _HEADING_FEASTS:
+            names.append(feast.removeprefix("the "))
+    return " / ".join(names)
+
+
+def get_looking_ahead(target: date, days: int) -> str:
+    """
+    Describe the feasts and fasts in the `days` days after `target`, e.g.
+    'the Epiphany of the Lord (January 6) and Baptism of the Lord (January 10)'.
+    Falls back to the name of the next Sunday when there are none.
+    """
+    upcoming = [target + timedelta(days=n) for n in range(1, days + 1)]
+    items = [f"{get_feast(d)} ({d:%B} {d.day})" for d in upcoming if get_feast(d)]
+    if not items:
+        sunday = target + timedelta(weeks=1)
+        return f"{get_week_name(sunday)} ({sunday:%B} {sunday.day})"
+    if len(items) > 2:
+        items = [", ".join(items[:-1]) + ",", items[-1]]
+    text = " and ".join(items)
+    return text[0].upper() + text[1:]
+
 
 def format_date(d: date) -> str:
     """Format as 'March 8, 2026' (no zero-padding) on any operating system."""
     return f"{d:%B} {d.day}, {d.year}"
-
-
-def get_upcoming_sundays(target: date, count: int) -> list[dict]:
-    """
-    Return `count` Sundays after `target` (not including `target` itself),
-    each as {'date': str, 'name': str}.
-    """
-    result = []
-    current = target
-    for _ in range(count):
-        current += timedelta(weeks=1)
-        result.append({
-            "date": format_date(current),
-            "name": get_week_name(current),
-        })
-    return result

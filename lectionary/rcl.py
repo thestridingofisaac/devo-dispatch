@@ -3,8 +3,9 @@ lectionary/rcl.py — Map a date to its Revised Common Lectionary readings.
 """
 
 import json
+import re
 from pathlib import Path
-from datetime import date
+from datetime import date, timedelta
 
 from liturgical.calendar import get_week_id
 
@@ -54,3 +55,27 @@ def get_readings(target: date) -> dict:
             "gospel": "(not found)",
         }
     return data[week_id]
+
+
+def get_week_readings(target: date) -> list[dict]:
+    """
+    Return the readings for the seven days starting on `target`, each as
+    {'day': 'SUNDAY', 'readings': 'Micah 5:2-5; Psalm 80:1-7; ...'}.
+    Weekdays with no entry in daily.json are marked for filling in by hand.
+    """
+    sunday = get_readings(target)
+    keys = ("old_testament", "psalm", "epistle", "gospel")
+    # "Psalm 126 (or Luke 1:46b-55)" -> "Psalm 126 or Luke 1:46b-55"
+    first = "; ".join(re.sub(r"\(or ([^()]*(?:\([^()]*\)[^()]*)*)\)", r"or \1", sunday[k]) for k in keys)
+
+    with open(_DATA_DIR / "daily.json", encoding="utf-8") as f:
+        daily = json.load(f)
+
+    week = [{"day": f"{target:%A}".upper(), "readings": first}]
+    for offset in range(1, 7):
+        day = target + timedelta(days=offset)
+        week.append({
+            "day": f"{day:%A}".upper(),
+            "readings": daily.get(day.isoformat(), "[Add readings]"),
+        })
+    return week
