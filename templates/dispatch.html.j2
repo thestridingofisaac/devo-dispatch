@@ -27,9 +27,18 @@
 <article id="body">
 <h3><strong>Lord’s Day {{ lords_day }}</strong></h3>
 {% for qa in questions %}
+{% if not qa.title %}
 <h4><strong>Q &amp; A {{ qa.number }}</strong></h4>
+{% elif loop.first or qa.title != loop.previtem.title %}
+<h4><strong>{{ qa.title }}</strong></h4>
+{% endif %}
+{% if qa.text %}
+<p>{{ qa.text }}</p>
+{% endif %}
+{% if qa.question %}
 <p>Q: {{ qa.question }}</p>
-<p>A: {{ qa.answer }}{% if qa.scripture %} ({{ qa.scripture | join("; ") }}){% endif %}{% if loop.last %} [1]{% endif %}</p>
+{% endif %}
+<p>{% if qa.question %}A: {% endif %}{{ qa.answer.split("\n") | join(Markup("</p>\n<p>")) }}{% if qa.scripture %} ({{ qa.scripture | join("; ") }}){% endif %}{% if loop.last %} [1]{% endif %}</p>
 {% endfor %}
 <h3><strong>Readings for the Week</strong></h3>
 {% for day in week_readings %}

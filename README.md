@@ -55,9 +55,10 @@ devo-dispatch/
 ├── config.yaml                              # Catechism + Lord's Day anchors
 ├── requirements.txt
 ├── catechisms/
-│   ├── loader.py                            # Handles both Heidelberg and Westminster Kids formats
+│   ├── loader.py                            # Loads the right catechism and week
 │   └── data/
 │       ├── heidelberg.json                  # Heidelberg Catechism (52 Lord's Days)
+│       ├── luther_small.json                # Luther's Small Catechism (52 Lord's Days)
 │       └── westminster_kids.json            # Westminster Kids Catechism (138 questions, weekly rotation)
 ├── lectionary/
 │   ├── rcl.py
@@ -80,7 +81,7 @@ devo-dispatch/
 catechisms:
   2025: heidelberg          # Which catechism to use for each calendar year
   2026: westminster_kids    # Westminster Kids rotates 1 question/week through all 138
-  2027: westminster_kids    # Continues from where 2026 left off (question 53)
+  2027: luther_small        # Luther's Small Catechism, spread over 52 Lord's Days
   # 2028: heidelberg        # Uncomment and add for future years
 
 lords_day_anchors:
@@ -138,6 +139,12 @@ publishes them (https://www.crcna.org/welcome/beliefs/confessions/heidelberg-cat
 Lord's Day 1 is the first Sunday of every year, and nothing carries over from one
 year to the next. In a year with 53 Sundays (2028, 2034), the last one repeats
 Lord's Day 1.
+
+**Luther's Small Catechism** (`luther_small.json`): 52 Lord's Days, from the First
+Commandment to the Home Chart, starting again each year. Luther's catechism has no
+official weekly division, so this one was made for the Devo Dispatch. Each entry
+shows its title in place of a question number. The text is Robert E. Smith's
+public domain translation (https://www.gutenberg.org/ebooks/1670).
 
 **Westminster Kids** (`westminster_kids.json`): 138 questions in a flat list.
 The script selects one question per Sunday, carrying on from year to year across

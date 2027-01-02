@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 from jinja2 import Environment, FileSystemLoader
+from markupsafe import Markup
 
 from liturgical.calendar import (
     format_date,
@@ -39,6 +40,7 @@ def generate_draft(target: date) -> str:
         lstrip_blocks=True,
         keep_trailing_newline=True,
     )
+    env.globals["Markup"] = Markup
     return env.get_template("dispatch.html.j2").render(
         title=f"Week {week_number}: {format_date(target)}",
         heading=get_week_heading(target),
