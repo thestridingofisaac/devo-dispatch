@@ -1,7 +1,7 @@
 catechisms:
   2025: heidelberg
   2026: westminster_kids
-  2027: westminster_kids    # continues from where 2026 left off (question 53)
+  2027: luther_small
   # Add future years below, e.g.:
   # 2028: heidelberg
 

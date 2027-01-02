@@ -2,7 +2,9 @@
 catechisms/loader.py — Load the correct catechism for a given year and retrieve Q&As.
 
 Supports two catechism formats:
-  - "lords_days" format (Heidelberg): {"name": ..., "lords_days": [{"number": N, "questions": [...]}]}
+  - "lords_days" format (Heidelberg, Luther): {"name": ..., "lords_days": [{"number": N, "questions": [...]}]}
+    Luther's entries have a "title" in place of a number, may have a "text" shown
+    before the question, and have no "question" for prayers and Scripture lists.
   - "questions" format (Westminster Kids): {"name": ..., "questions": [{"number": N, ...}]}
     Rotation: one question per Sunday, cycling through all questions and carrying on
     across every year configured to use the same catechism.
@@ -62,14 +64,15 @@ def get_lords_day_content(
 ) -> list[dict]:
     """
     Return the list of Q&A dicts for the given Lord's Day number.
-    Each dict has keys: 'number', 'question', 'answer', and optionally 'scripture'.
+    Each dict has an 'answer', plus 'number' and 'question' or, for Luther, 'title'
+    and optionally 'text' and 'question'. 'scripture' is optional.
 
     Supports two formats:
-      - Heidelberg "lords_days": looks up by lords_day_num directly (1–52).
+      - Heidelberg and Luther "lords_days": looks up by lords_day_num directly (1–52).
       - Westminster Kids "questions": rotates through 138 questions using rotation_num
         (see get_rotation_number) as a 1-based index, wrapping around modulo total questions.
     """
-    # --- Heidelberg / lords_days format ---
+    # --- Heidelberg, Luther / lords_days format ---
     if "lords_days" in catechism_data:
         for ld in catechism_data["lords_days"]:
             if ld["number"] == lords_day_num:
