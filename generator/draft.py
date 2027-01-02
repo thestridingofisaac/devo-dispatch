@@ -1,81 +1,50 @@
 """
-generator/draft.py — Assemble all data and render the Jinja2 Markdown template.
+generator/draft.py — Assemble all data and render the Substack-ready HTML page.
 """
 
 from datetime import date
 from pathlib import Path
+
+import yaml
 from jinja2 import Environment, FileSystemLoader
 
 from liturgical.calendar import (
     format_date,
+    get_looking_ahead,
     get_lords_day,
-    get_week_name,
-    get_liturgical_season,
-    get_ordinal_day,
-    get_upcoming_sundays,
-    _liturgical_year,
+    get_week_heading,
 )
 from catechisms.loader import load_catechism, get_lords_day_content, get_rotation_number
-from lectionary.rcl import get_readings, get_rcl_year_letter
+from lectionary.rcl import get_week_readings
 
-_TEMPLATES_DIR = Path(__file__).parent.parent / "templates"
+_ROOT = Path(__file__).parent.parent
 
 
 def generate_draft(target: date) -> str:
-    """
-    Generate a Markdown draft for the given Sunday and return it as a string.
-    """
-    import yaml
-    config_path = Path(__file__).parent.parent / "config.yaml"
-    with open(config_path) as f:
+    """Generate the post for the given Sunday and return it as an HTML page."""
+    with open(_ROOT / "config.yaml", encoding="utf-8") as f:
         config = yaml.safe_load(f)
 
-    upcoming_count = config.get("upcoming_weeks_count", 4)
-    lit_year = _liturgical_year(target)
-
-    # --- Catechism ---
     lords_day_num = get_lords_day(target)
-    catechism_data = load_catechism(target.year)
+    catechism = load_catechism(target.year)
     questions = get_lords_day_content(
-        catechism_data, lords_day_num, get_rotation_number(target)
+        catechism, lords_day_num, get_rotation_number(target)
     )
+    week_number = (target.timetuple().tm_yday - 1) // 7 + 1
 
-    # --- Lectionary ---
-    readings = get_readings(target)
-    rcl_year = get_rcl_year_letter(target)
-
-    # --- Feast / fast notes from lectionary data ---
-    feast_note = readings.get("feast", "")
-    fast_note  = readings.get("fast", "")
-
-    # --- Liturgical context ---
-    week_name         = get_week_name(target)
-    liturgical_season = get_liturgical_season(target)
-    ordinal_day       = get_ordinal_day(target)
-    upcoming_weeks    = get_upcoming_sundays(target, upcoming_count)
-
-    # --- Render ---
     env = Environment(
-        loader=FileSystemLoader(str(_TEMPLATES_DIR)),
+        loader=FileSystemLoader(str(_ROOT / "templates")),
+        autoescape=True,
         trim_blocks=True,
         lstrip_blocks=True,
         keep_trailing_newline=True,
     )
-    template = env.get_template("dispatch.md.j2")
-
-    return template.render(
+    return env.get_template("dispatch.html.j2").render(
+        title=f"Week {week_number}: {format_date(target)}",
+        heading=get_week_heading(target),
         lords_day=lords_day_num,
-        date_formatted=format_date(target),
-        week_name=week_name,
-        liturgical_season=liturgical_season,
-        ordinal_day=ordinal_day,
-        liturgical_year_label=str(lit_year),
-        catechism_name=catechism_data["name"],
         questions=questions,
-        readings=readings,
-        rcl_year=rcl_year,
-        feast_note=feast_note,
-        fast_note=fast_note,
-        upcoming_weeks=upcoming_weeks,
+        catechism_citation=catechism["citation"],
+        week_readings=get_week_readings(target),
+        looking_ahead=get_looking_ahead(target, config.get("looking_ahead_days", 14)),
     )
-    

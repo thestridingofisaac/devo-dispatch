@@ -2,14 +2,16 @@
 main.py — CLI entry point for Devo Dispatch draft generator.
 
 Usage:
-    python main.py [--date YYYY-MM-DD] [--output PATH]
+    python main.py [--date YYYY-MM-DD] [--output PATH] [--no-open]
 
     --date    Sunday to generate for (default: next Sunday)
-    --output  Output file path (default: dispatch_YYYY-MM-DD.md in cwd)
+    --output  Output file path (default: dispatch_YYYY-MM-DD.html in cwd)
+    --no-open Don't open the finished page in the browser
 """
 
 import argparse
 import sys
+import webbrowser
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -27,7 +29,7 @@ def next_sunday(from_date: date = None) -> date:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Generate a Devo Dispatch Markdown draft for a given Sunday."
+        description="Generate a Devo Dispatch post, ready to paste into Substack, for a given Sunday."
     )
     parser.add_argument(
         "--date",
@@ -37,7 +39,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         metavar="PATH",
-        help="Output file path (default: dispatch_YYYY-MM-DD.md in current directory)",
+        help="Output file path (default: dispatch_YYYY-MM-DD.html in current directory)",
+    )
+    parser.add_argument(
+        "--no-open",
+        action="store_true",
+        help="Don't open the finished page in the browser",
     )
     return parser.parse_args()
 
@@ -66,7 +73,7 @@ def main() -> None:
     if args.output:
         output_path = Path(args.output)
     else:
-        output_path = Path(f"dispatch_{target}.md")
+        output_path = Path(f"dispatch_{target}.html")
 
     # --- Generate ---
     print(f"Generating draft for {target}…")
@@ -78,6 +85,8 @@ def main() -> None:
 
     output_path.write_text(draft, encoding="utf-8")
     print(f"Draft written to: {output_path.resolve()}")
+    if not args.no_open:
+        webbrowser.open(output_path.resolve().as_uri())
 
 
 if __name__ == "__main__":
